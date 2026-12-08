@@ -1,0 +1,10 @@
+.shop-items {
+    display: grid ;
+    grid-template-columns: repeat(4, 1fr);
+    gap:4px;
+}
+
+.categories {
+    display: flex;
+    flex-direction: row;
+}

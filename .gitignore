@@ -8,3 +8,9 @@
 /scratch/
 node_modules/
 **/node_modules/
+/react/boilerplate/
+/react/class-components/
+/react/fetching-data/
+/react/memoization/
+/react/my-first-react-app/
+/react/cv-application/
