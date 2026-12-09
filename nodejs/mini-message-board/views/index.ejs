@@ -1,0 +1,32 @@
+<!-- index.ejs -->
+<html>
+  <head>
+    <title><%- title %></title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="flex-row">
+      <ul>
+        <% messages.forEach((message, index) => { %>
+          <li><div> 
+            <ul>
+              <li><%- message.text %> </li>
+              <li><%- message.user %> </li>
+              <li><%- message.added %> </li>
+              <% if (messages.length > 1) { %>
+                <form method="GET" action="/<%= index%>"><button type="submit">Open</button></form>
+              <% } else { %>
+                <form method="GET" action="/"><button type="submit">Return</button></form>
+              <% } %>
+            </ul>
+          </div></li>
+        <% }); %>
+      </ul>
+      
+      <% if (messages.length > 1) { %>
+        <%- include('form') %>
+      <% } %>
+    </div>
+    
+  </body>
+</html>

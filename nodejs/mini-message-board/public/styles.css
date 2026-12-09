@@ -1,0 +1,16 @@
+/* public/styles.css */
+body {
+  color: red;
+}
+
+.flex-column {
+  display:flex;
+  flex-direction: column;
+  gap:10px;
+}
+
+.flex-row {
+  display:flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
