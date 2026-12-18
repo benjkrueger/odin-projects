@@ -1,0 +1,60 @@
+/* public/styles.css */
+body {
+  color: white;
+}
+
+.grid {
+  display:grid;
+  height:95vh;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(5, 1fr);
+}
+
+.grid-item {
+  border: 1px solid white;
+  display:grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  justify-content: space-around;
+}
+
+.empty {
+  background-color:rgba(0,0,0, 0.6);
+}
+
+.grid-item input {
+  max-width: 100px;
+}
+
+.bottom {
+  grid-column: span 2;
+}
+
+.row {
+  display:flex;
+  flex-direction: row;
+  justify-content: space-around;
+}
+
+.bottom .row {
+  flex-wrap: wrap;
+}
+
+.grid-item.dragging {
+  opacity: 0.4;
+  background: #9ca3af;
+}
+
+.img-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+img {
+  max-width:100px;
+}
+
+.grid-item input {
+  flex:1
+}

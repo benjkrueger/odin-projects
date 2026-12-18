@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon Box <%- boxid %></title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body style="background-color: <%= color %>">
+    <div class="row">
+        <a href="/<%=boxid == 1 ? 30 : Number(boxid) - 1%>"><button>&lt;</button></a>
+        <form method="POST" action="/color">
+            <input name="currentBox" type="hidden" value="<%= boxid %>" />
+            <input name="color" type="hidden" value="<%= color %>" />
+            <button type="submit">Pokemon Box <%- boxid %></button>
+        </form>
+        <a href="/<%=boxid == 30 ? 1 : Number(boxid) + 1%>"><button>&gt;</button></a>
+        <form method="POST" action="/">
+            <input type="number" name="box" min="1" max="30" value="1"/>
+            <button type="submit" >Go To</button>
+        </form>
+    </div>
+    <div class="grid" id="grid">
+        <% for (let i = 1; i <= 30; i++) { %>
+            <% const pokemon = pokemons.find(p => p.slotid === i) ;%>
+            <div class="grid-item <%= pokemon ? '' : 'empty' %>" draggable="true" data-slot-id="<%= i %>" data-pokemon-id="<%= pokemon ? pokemon.pokemonid : null %>" >
+                <% if (pokemon) { %>
+
+                    <div class="left">
+                        <img src="/pokemon_images/<%= pokemon.species %>.gif" alt="<%= pokemon.species %>" draggable="false"
+                        onerror="this.onerror=null; this.src='data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👤</text></svg>';">
+                        <div class="row">
+                            <form id="<%= i %>-marks" method="POST" action="/mark/1">
+                                <input name="currentBox" type="hidden" value="<%= boxid %>" />
+                                <input name="pokemonId" type="hidden" value="<%= pokemon.pokemonid %>" />
+                                <button class="img-btn" draggable="false" type="submit"><%= pokemon.mark == "1" ? "●" : "○" %></button>
+                            </form>
+                            <form id="<%= i %>-marks" method="POST" action="/mark/2">
+                                <input name="currentBox" type="hidden" value="<%= boxid %>" />
+                                <input name="pokemonId" type="hidden" value="<%= pokemon.pokemonid %>" />
+                                <button class="img-btn" draggable="false" type="submit"><%= pokemon.mark == "2" ? "■" : "□" %></button>
+                            </form>
+                            <form id="<%= i %>-marks"  method="POST" action="/mark/3">
+                                <input name="currentBox" type="hidden" value="<%= boxid %>" />
+                                <input name="pokemonId" type="hidden" value="<%= pokemon.pokemonid %>" />
+                                <button class="img-btn" draggable="false" type="submit"><%= pokemon.mark == "3" ? "▲" : "△" %></button>
+                            </form>
+                            <form id="<%= i %>-marks"  method="POST" action="/mark/4">
+                                <input name="currentBox" type="hidden" value="<%= boxid %>" />
+                                <input name="pokemonId" type="hidden" value="<%= pokemon.pokemonid %>" />
+                                <button class="img-btn" draggable="false" type="submit"><%= pokemon.mark == "4" ? "♥" : "♡" %></button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="right">
+                        <% if (pokemon.nickname) { %>
+                            <div><%- pokemon.nickname %> </div>
+                        <% } else { %>
+                            <div><%- pokemon.species %> </div>
+                        <% } %>
+                        <div>/<%- pokemon.species %></div>
+                        <div>
+                            <% if (pokemon.gender == "Male") { %> 
+                                ♂️
+                            <% } else if (pokemon.gender == "Female") { %>
+                                ♀️
+                            <% } %>
+                            Lv <%- pokemon.level %>
+                        </div>
+                        <div>
+                            <%- pokemon.type1 %>
+                            <% if (pokemon.type2) { %>
+                                / <%- pokemon.type2 %>
+                            <% } %>
+                        </div>
+                        
+                    </div>
+                    <div class="bottom">
+                        <form class="row" method="POST" action="/name">
+                            <input name="currentBox" type="hidden" value="<%= boxid %>" />
+                            <input name="pokemonId" type="hidden" value="<%= pokemon.pokemonid %>" />
+                            <input name="nickname" type="text" />
+                            <button type="submit">Name</button>
+                        </form> 
+                        <form class="row" method="POST" action="/move">
+                            <input name="currentBox" type="hidden" value="<%= boxid %>" />
+                            <input name="pokemonId" type="hidden" value="<%= pokemons.find(p => p.slotid === i) ? pokemons.find(p => p.slotid === i).pokemonid : null %>" />
+                            <input name="moveToBox" type="number" min="1" max="30"/>
+                            <button type="submit">Move</button>
+                        </form> 
+                        <form class="row" method="POST" action="/remove">
+                            <input name="currentBox" type="hidden" value="<%= boxid %>" />
+                            <input name="pokemonId" type="hidden" value="<%= pokemons.find(p => p.slotid === i) ? pokemons.find(p => p.slotid === i).pokemonid : null %>" />
+                            <button type="submit">Release Pokemon</button>
+                        </form> 
+                    </div>
+                <% } else { %>  
+                    <form method="POST" action="/add">
+                        <input name="boxid" type="hidden" value="<%= boxid %>" />
+                        <input name="slotid" type="hidden" value="<%= i %>" />                        
+                        <div class="row">
+                            <label for="species">Species: </label>
+                            <select id="species" name="species">
+                                <% for (const p of pokemonList) { %>
+                                    <option value="<%= p.species %>"><%= p.species %></option>
+                                <% } %>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <label for="nickname">Nickname: </label>
+                            <input type="text" id="nickname" name="nickname">
+                        </div>
+                        <div class="row">
+                            <label for="gender">Species: </label>
+                            <select id="gender" name="gender">
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Genderless">Genderless</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <label for="level">Level: </label>
+                            <input type="number" id="level" name="level" min="1" max="100">
+                        </div>
+                        <button type="submit">Add pokemon</button>
+                    </form> 
+                <% }  %> 
+            </div>
+        <% } %>
+
+
+
+        
+        
+    </div>
+    
+</body>
+<script>
+    const grid = document.getElementById('grid');
+    let draggedItem = null;
+
+    
+
+    grid.addEventListener('dragstart', (e) => {
+        if (!e.target.classList.contains('grid-item')) return;
+            draggedItem = e.target;
+            console.log(draggedItem)
+            // Timeout keeps the dragged ghost image solid while dimming the grid slot
+            setTimeout(() => e.target.classList.add('dragging'), 0);
+    });
+
+    grid.addEventListener('dragend', (e) => {
+        if (!draggedItem) return;
+        draggedItem.classList.remove('dragging');
+        draggedItem = null;
+    });
+
+    grid.addEventListener('dragover', (e) => {
+        e.preventDefault(); // Required to allow dropping
+        const target = e.target.closest('.grid-item');
+        if (!target || target === draggedItem) return;
+    });
+
+    grid.addEventListener('drop', async (e) => {
+        const target = e.target.closest('.grid-item');
+        console.log(target, draggedItem)
+        if (!target || target === draggedItem) return;
+        const newSlotId = target.dataset.slotId
+        const oldSlotId = draggedItem.dataset.slotId
+        await fetch('/swap/<%= boxid %>', {
+            method : 'POST',
+            body: JSON.stringify({newSlotId, oldSlotId}),
+            headers: { 'Content-Type': 'application/json' }
+        })
+        location.reload()
+        //swapElements(draggedItem, target);
+    });
+</script>
+</html>

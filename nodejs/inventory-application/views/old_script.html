@@ -1,0 +1,100 @@
+<script>
+        const grid = document.getElementByid('grid');
+        let draggedItem = null;
+
+        async function markInterlock(gridid, pokemonid, index, markValue) {
+            console.log(pokemonid, index, markValue)
+            const marks = document.getElementByid(`${gridid}-marks`).children
+            const changes = []
+            if (index == markValue) { // clicking set mark, set to 0
+                changes.push({
+                    "boxid": "<%= boxid %>",
+                    "pokemonid": pokemonid,
+                    "mark":"0"
+                })
+            } else { // set mark to index
+                changes.push({
+                    "boxid": "<%= boxid %>",
+                    "pokemonid": pokemonid,
+                    "mark":String(index)
+                })
+            }
+            const result = await postChangesData("/<%= boxid %>/mark", changes)
+            window.location.reload();
+            console.log("RESULT", result)
+        }
+        
+        async function postChangesData(url, changes) {
+            try {
+                const response = await fetch(url, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(changes),
+                });
+
+                if (!response.ok) {
+                throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                console.log("Success:", result);
+                return result;
+            } catch (error) {
+                console.error("Request failed:", error);
+            }
+        }
+
+        async function getGridChanges() {
+            const changes = [];
+            [...grid.children].forEach((child, index) => {
+                if (index+1 != child.dataset.slotid && child.dataset.pokemonid) {
+                    console.log(index+1, child.dataset.slotid, child.dataset.pokemonid)
+                    changes.push({
+                        "boxid": "<%= boxid %>",
+                        "pokemonid": child.dataset.pokemonid,
+                        "slotid": index+1
+                    })
+                }
+            })
+            console.log("/<%= boxid %>/swap", changes)
+            const result = await postChangesData("/<%= boxid %>/swap", changes)
+            console.log("RESULT", result)
+        }
+
+        function swapElements(el1, el2) {
+            const temp = document.createElement('div');
+            el1.before(temp);
+            el2.before(el1);
+            temp.replaceWith(el2);
+        }
+
+        grid.addEventListener('dragstart', (e) => {
+            if (!e.target.classList.contains('grid-item')) return;
+                draggedItem = e.target;
+                console.log(draggedItem)
+                // Timeout keeps the dragged ghost image solid while dimming the grid slot
+                setTimeout(() => e.target.classList.add('dragging'), 0);
+        });
+
+        grid.addEventListener('dragend', (e) => {
+            if (!draggedItem) return;
+            console.log("drag end")
+            draggedItem.classList.remove('dragging');
+            draggedItem = null;
+            getGridChanges()
+        });
+
+        grid.addEventListener('dragover', (e) => {
+            e.preventDefault(); // Required to allow dropping
+            const target = e.target.closest('.grid-item');
+            if (!target || target === draggedItem) return;
+        });
+
+        grid.addEventListener('drop', (e) => {
+            const target = e.target.closest('.grid-item');
+            if (!target || target === draggedItem) return;
+            swapElements(draggedItem, target);
+        })
+    </script>

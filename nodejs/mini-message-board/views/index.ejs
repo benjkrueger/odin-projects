@@ -10,11 +10,12 @@
         <% messages.forEach((message, index) => { %>
           <li><div> 
             <ul>
+              <li><%- message.id %></li>
               <li><%- message.text %> </li>
-              <li><%- message.user %> </li>
+              <li><%- message.username %> </li>
               <li><%- message.added %> </li>
               <% if (messages.length > 1) { %>
-                <form method="GET" action="/<%= index%>"><button type="submit">Open</button></form>
+                <form method="GET" action="/<%= message.id %>"><button type="submit">Open</button></form>
               <% } else { %>
                 <form method="GET" action="/"><button type="submit">Return</button></form>
               <% } %>
