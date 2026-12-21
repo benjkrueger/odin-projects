@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Log In</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="grid-container">
+    <nav>
+        <h1>Welcome to the Messageboard</h1>
+    </nav>
+    <div class="message-holder">
+      <% if (locals.user) { %>
+        <% messages.forEach((message, index) => { %>
+          <% console.log(message) %>
+          <% if (user.is_member || user.admin_status) { %>
+            <h6><%= message.created_at %></h6>
+            <h5><%= message.first_name %> <%= message.last_name %>, <%= message.email %></h5>
+          <% } else { %>
+            <h6> unknown time </h6>
+            <h5> anonymous </h5>
+          <% } %>
+          <h4><%= message.title %></h4>
+          <p><%= message.body %></p>
+          <% if (user.admin_status) { %>
+            <form action="/delete" method="POST">
+              <input name="message_id" type="hidden" value="<%= message.message_id %>" />
+              <button type="submit">Delete</button>
+            </form>
+          <% } %>
+        <% })%>
+      <% } %>
+
+    </div>
+      <div class="sidebar">
+        <% if (locals.user) {%>
+          <h1>WELCOME BACK 
+            <% if (user.admin_status)  { %>
+              Admin 
+            <% } else if (user.is_member) { %>
+              Member 
+            <% } %>
+            <%= user.first_name %>
+          </h1>
+          <% if (!user.is_member) { %>
+            <form action="/membership" method="POST">
+              <label for="secretword">Want membership? What
+                s the secret word:</label>
+              <input id="secretword" name="secretword" type="password" />
+              <button type="submit">Say the Word</button>
+            </form>
+          <% } %> 
+          <a href="/log-out">LOG OUT</a>
+        <% } else { %>
+            <h1>please log in</h1>
+              <form action="/log-in" method="POST">
+                <label for="email">Email</label>
+                <input id="email" name="email" placeholder="email" type="text" />
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" />
+                <button type="submit">Log In</button>
+              </form>
+              <a href="/sign-up"><button>SIGN UP</button></a>
+        <%}%>
+        <% if (locals.user) {%> 
+          <form action="/message" method="POST">
+            <label for="title">Title</label>
+            <input id="title" name="title" placeholder="title" type="text" />
+            <label for="body">Body</label>
+            <textarea id="body" name="body"></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+        <% } %>
+
+
+      </div>
+  </div>
+</body>
+</html>

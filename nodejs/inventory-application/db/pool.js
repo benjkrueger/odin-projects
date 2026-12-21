@@ -6,7 +6,7 @@ const { argv } = require('node:process');
 module.exports = new Pool({
   host: "localhost", // or wherever the db is hosted
   user: argv[2],
-  database: "inventory_application",
+  database: "members_only",
   password: argv[2],
   port: 5432 // The default port
 });

@@ -14,3 +14,5 @@ node_modules/
 /react/memoization/
 /react/my-first-react-app/
 /react/cv-application/
+**/.env
+.env
